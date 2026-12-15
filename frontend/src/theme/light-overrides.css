@@ -1,0 +1,70 @@
+/* Light extras — keep aligned with Site Ledger tokens */
+
+[data-theme="light"] .modal-backdrop,
+[data-theme="light"] .modal-overlay {
+  background: var(--overlay);
+}
+
+[data-theme="light"] table,
+[data-theme="light"] .booking-table,
+[data-theme="light"] .table {
+  color: var(--text);
+}
+
+[data-theme="light"] .booking-table thead,
+[data-theme="light"] .table-header {
+  background: var(--bg-muted);
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .booking-table tbody tr:hover,
+[data-theme="light"] .table-row:hover {
+  background: var(--accent-soft);
+}
+
+[data-theme="light"] .ghost,
+[data-theme="light"] .ghost-btn {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+[data-theme="light"] .muted,
+[data-theme="light"] .empty-text,
+[data-theme="light"] .hint,
+[data-theme="light"] .subtitle,
+[data-theme="light"] .field-label,
+[data-theme="light"] .inplace-label,
+[data-theme="light"] .lead-phone,
+[data-theme="light"] .lead-source,
+[data-theme="light"] .lead-source-detail,
+[data-theme="light"] .source-summary-total,
+[data-theme="light"] .toggle-hint,
+[data-theme="light"] .toggle-text,
+[data-theme="light"] .summary-text,
+[data-theme="light"] .project-location,
+[data-theme="light"] .flat-meta,
+[data-theme="light"] .footer-text {
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .lead-card {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+[data-theme="light"] .lead-card:hover {
+  background: var(--bg-hover);
+}
+
+[data-theme="light"] .kanban-container,
+[data-theme="light"] .lead-column,
+[data-theme="light"] .column-header {
+  color: var(--text);
+}
+
+[data-theme="light"] option {
+  background: var(--bg-elevated);
+  color: var(--text);
+}

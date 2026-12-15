@@ -1,0 +1,251 @@
+.collections-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.collections-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.collections-summary .summary-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 10px);
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+  border-top: 3px solid var(--border-strong);
+}
+
+.collections-summary h4 {
+  margin: 0 0 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.collections-summary p {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 650;
+  font-family: var(--font-display);
+  color: var(--text-strong);
+  line-height: 1.2;
+}
+
+.collections-summary small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.collections-summary .summary-card.overdue {
+  border-top-color: var(--danger);
+}
+.collections-summary .summary-card.overdue p {
+  color: var(--danger);
+}
+
+.collections-summary .summary-card.due {
+  border-top-color: var(--warning);
+}
+.collections-summary .summary-card.due p {
+  color: var(--warning);
+}
+
+.collections-summary .summary-card.partial {
+  border-top-color: var(--info);
+}
+.collections-summary .summary-card.partial p {
+  color: var(--info);
+}
+
+.collections-summary .summary-card.collected {
+  border-top-color: var(--accent);
+}
+.collections-summary .summary-card.collected p {
+  color: var(--accent);
+}
+
+.collections-page .page-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 10px);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.collections-page .toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+
+.collections-page .toolbar h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 650;
+  color: var(--text-strong);
+}
+
+.collections-page .hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.collections-page .filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.collections-page .filters select,
+.collections-page .filters button,
+.collections-page .filters .link-btn {
+  padding: 8px 12px;
+  border-radius: var(--radius, 6px);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-input);
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  min-height: 38px;
+}
+
+.collections-page .filters button.primary,
+.collections-page .primary {
+  background: var(--accent) !important;
+  border: 1px solid var(--accent) !important;
+  color: var(--accent-text) !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.collections-page .wa {
+  background: #128c7e;
+  border: none;
+  color: white;
+  border-radius: var(--radius, 6px);
+  padding: 6px 10px;
+  text-decoration: none;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.collections-page .check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-sidebar);
+}
+
+.collections-page .ghost {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: var(--radius, 6px);
+  cursor: pointer;
+}
+
+.collections-page .table {
+  display: flex;
+  flex-direction: column;
+}
+
+.collections-page .table-header,
+.collections-page .table-row {
+  display: grid;
+  gap: 8px;
+  padding: 10px 4px;
+  align-items: center;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.collections-page .table-header {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.collections-page .grid {
+  grid-template-columns: 0.9fr 1.4fr 1fr 0.9fr 1.1fr 0.8fr 1.2fr;
+}
+
+.collections-page .days {
+  display: block;
+  color: var(--danger);
+  font-size: 11px;
+}
+
+.collections-page .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inst-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-muted);
+  color: var(--text);
+}
+
+.inst-badge.overdue {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: transparent;
+}
+
+.inst-badge.due {
+  background: var(--warning-soft);
+  color: var(--warning);
+  border-color: transparent;
+}
+
+.inst-badge.partial {
+  background: var(--info-soft);
+  color: var(--info);
+  border-color: transparent;
+}
+
+.inst-badge.upcoming,
+.inst-badge.pending {
+  background: var(--bg-muted);
+  color: var(--text-muted);
+}
+
+.inst-badge.paid {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: transparent;
+}
+
+@media (max-width: 1100px) {
+  .collections-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collections-page .grid {
+    grid-template-columns: 1fr;
+  }
+}

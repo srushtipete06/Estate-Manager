@@ -1,0 +1,147 @@
+/* Table Card */
+.table-card {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.table-card.empty {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+}
+
+/* Wrapper */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+/* Table */
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #eaeaea;
+}
+
+/* Header */
+.booking-table thead {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.booking-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 600;
+  color: #b5f5d1;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* Body */
+.booking-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Hover */
+.booking-table tbody tr:hover {
+  background: rgba(0, 255, 170, 0.05);
+}
+
+/* Customer Cell */
+.customer-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.customer-cell .name {
+  font-weight: 500;
+}
+
+.customer-cell .phone {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Unit */
+.unit-badge {
+  background: rgba(0, 255, 170, 0.15);
+  color: #4cffc3;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* Amount */
+.amount {
+  font-weight: 600;
+  color: #ffd166;
+}
+
+/* Status */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Status Colors */
+.status-badge.booked {
+  background: rgba(0, 255, 100, 0.15);
+  color: #4cff83;
+}
+
+.status-badge.cancelled {
+  background: rgba(255, 80, 80, 0.15);
+  color: #ff6b6b;
+}
+
+.status-badge.pending {
+  background: rgba(255, 200, 0, 0.15);
+  color: #ffd166;
+}
+
+.booking-table .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.booking-table .btn-edit,
+.booking-table .btn-pdf,
+.booking-table .btn-ledger,
+.booking-table .btn-cancel {
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.booking-table .btn-edit {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.booking-table .btn-pdf {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.booking-table .btn-ledger {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+}
+
+.booking-table .btn-cancel {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}

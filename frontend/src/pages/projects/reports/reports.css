@@ -1,0 +1,28 @@
+.cost-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+.cost-card {
+  background: var(--sidebar-gradient);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.cost-title {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.cost-value {
+  font-size: 26px;
+  margin-top: 8px;
+  font-weight: 600;
+}
+@media (max-width: 1200px) {
+  .cost-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

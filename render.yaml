@@ -1,0 +1,56 @@
+# Render Blueprint — free tier uses native Node (Docker requires a paid plan).
+# After first deploy, confirm both services are Live, then log in at the web URL.
+# IMPORTANT: copy the exact API URL from the Render service page into VITE_API_URL
+# (it may include a random suffix, e.g. raut-estate-api.onrender.com).
+
+services:
+  - type: web
+    name: raut-estate-api
+    runtime: node
+    plan: free
+    rootDir: backend/estate-manager-api
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    # Free-tier builds can't reach the database, so migrations run at start.
+    # Migration steps are time-boxed and non-fatal: if the database is down the
+    # API still starts and fails fast, instead of Render's 7-minute wake error.
+    # `db push` only runs when PRISMA_DB_PUSH_ON_START=true (set it for one
+    # deploy after a schema change that has no migration, then unset it).
+    startCommand: timeout 120 ./node_modules/.bin/prisma migrate deploy || echo "prisma migrate deploy failed; starting API anyway"; if [ "$PRISMA_DB_PUSH_ON_START" = "true" ]; then timeout 300 ./node_modules/.bin/prisma db push --skip-generate || echo "prisma db push failed"; fi; node dist/main
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # External Postgres (Neon free plan: never expires). Paste the direct,
+      # non-pooled connection string in the Render dashboard.
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        value: https://estate-manager-web.onrender.com
+      - key: PUBLIC_APP_URL
+        value: https://estate-manager-web.onrender.com
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_IMAGE_MODEL
+        value: dall-e-3
+
+  - type: web
+    name: estate-manager-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_URL
+        value: https://raut-estate-api.onrender.com
+
+# No Render database: free Render Postgres expires after 30 days.

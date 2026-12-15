@@ -1,0 +1,82 @@
+{
+  "name": "estate-manager-desktop",
+  "version": "1.0.4",
+  "private": true,
+  "description": "Offline desktop app for Estate Manager",
+  "author": "Estate Manager",
+  "main": "main.cjs",
+  "scripts": {
+    "build:web": "cd ../frontend && VITE_DESKTOP=true VITE_API_URL=http://127.0.0.1:47321 npm run build -- --outDir ../desktop/web-dist --emptyOutDir",
+    "build:api": "cd ../backend/estate-manager-api && npx prisma generate && npm run build",
+    "start": "electron .",
+    "desktop": "npm run build:web && npm run build:api && electron .",
+    "test:migrate": "node scripts/test-migrate-recovery.cjs",
+    "dist:win": "node scripts/stage-win.js && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "embedded-postgres": "16.16.0-beta.19"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.estatemanager.desktop",
+    "productName": "Estate Manager",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "migrate.cjs",
+      "preload.cjs",
+      "loading.html",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "web-dist",
+        "to": "web"
+      },
+      {
+        "from": "build",
+        "to": ".",
+        "filter": ["api/**/*"]
+      },
+      {
+        "from": "build/node/node.exe",
+        "to": "node.exe"
+      }
+    ],
+    "asarUnpack": [
+      "**/node_modules/@embedded-postgres/**",
+      "**/node_modules/embedded-postgres/**"
+    ],
+    "npmRebuild": false,
+    "artifactName": "Estate-Manager-Setup-${version}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Estate Manager",
+      "guid": "8f3c2a1e-6b4d-4e9a-9c1f-e5a7e0000001",
+      "include": "installer.nsh",
+      "deleteAppDataOnUninstall": true
+    }
+  }
+}

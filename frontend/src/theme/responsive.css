@@ -1,0 +1,344 @@
+/* Global responsive helpers for Estate Manager pages */
+
+/* Prevent horizontal page bleed */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Page chrome */
+.page-container,
+.page-card,
+.projects-page,
+.collections-page,
+.reminders-page,
+.finance-page,
+.land-page,
+.brokers-page,
+.vendors-page,
+.leads-page,
+.kanban-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.page-header,
+.toolbar,
+.sheet-section-head,
+.ledger-header,
+.layout-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filters,
+.header-actions,
+.intake-chips,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Summary / KPI grids */
+.collections-summary,
+.reminders-summary,
+.finance-summary,
+.land-summary,
+.brokers-summary,
+.vendors-summary,
+.stats-grid,
+.overview-stats,
+.booking-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 12px;
+}
+
+/* Tables: always scroll horizontally on small screens */
+.table-wrapper,
+.table-card .table-wrapper,
+.booking-table-wrap,
+.page-card .table,
+.collections-page .table,
+.reminders-page .table,
+.finance-page .table,
+.land-page .table {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.booking-table,
+table.data-table,
+.booking-table {
+  min-width: 640px;
+}
+
+/* CSS-grid “tables” used in collections/reminders/etc. */
+.collections-page .grid,
+.reminders-page .grid,
+.finance-page .grid,
+.land-page .grid,
+.brokers-page .grid {
+  min-width: 720px;
+}
+
+/* Forms / filter rows */
+.manual-form,
+.form-row,
+.form-grid,
+.expense-form,
+.transfer-form {
+  display: grid;
+  gap: 10px;
+}
+
+/* Project dashboard tabs */
+.project-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.project-tabs a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.project-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Kanban */
+.kanban-board,
+.lead-board {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+}
+
+.kanban-column,
+.lead-column {
+  flex: 0 0 min(280px, 85vw);
+  max-width: 320px;
+}
+
+/* Modals — always viewport-safe when portaled to body */
+.modal-backdrop,
+.modal-overlay,
+.pages-inventory .modal,
+.inventory-page .modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000 !important;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  padding: max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-backdrop .modal,
+.modal-backdrop .modal-card,
+.modal-backdrop .modal-wide,
+.modal-backdrop .daily-sheet-modal,
+.modal-backdrop .daily-paper-modal,
+.modal-backdrop .payment-ledger-modal,
+.modal-overlay:not(.lead-modal-overlay) .modal,
+.modal-overlay:not(.lead-modal-overlay) .modal-card,
+.modal-overlay:not(.lead-modal-overlay) .modal-wide,
+.modal > .modal-card {
+  width: min(920px, calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: min(90dvh, 900px) !important;
+  overflow-y: auto;
+  box-sizing: border-box;
+  margin: auto;
+}
+
+/* Compact dialogs stay narrower */
+.modal-backdrop > .modal:not(.modal-wide):not(.daily-paper-modal):not(.payment-ledger-modal):not(.large),
+.modal-backdrop > .modal-card:not(.daily-paper-modal):not(.payment-ledger-modal):not(.large),
+.invite-user-modal .modal,
+.modal-backdrop .modal-card:not(.large):not(.daily-paper-modal):not(.payment-ledger-modal) {
+  width: min(480px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+}
+
+/* Lead modals are portaled + self-sized; don't stretch them to 920px */
+.lead-modal-overlay {
+  padding: max(12px, env(safe-area-inset-top)) 12px
+    max(12px, env(safe-area-inset-bottom));
+  align-items: center !important;
+  z-index: 1000;
+}
+
+.lead-modal-overlay .lead-modal,
+.lead-modal-overlay .modal-wide {
+  width: min(480px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+}
+
+@media (max-width: 640px) {
+  .modal-backdrop,
+  .modal-overlay:not(.lead-modal-overlay),
+  .pages-inventory .modal {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  .modal-backdrop .modal,
+  .modal-backdrop .modal-card,
+  .modal-overlay:not(.lead-modal-overlay) .modal,
+  .modal > .modal-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: min(92dvh, 100%) !important;
+    border-radius: 16px 16px 0 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* Auth */
+.auth-container {
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Layout map */
+.layout-body {
+  display: grid;
+  gap: 16px;
+}
+
+@media (max-width: 1100px) {
+  .collections-summary,
+  .reminders-summary,
+  .finance-summary,
+  .land-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .manual-form,
+  .collections-page .grid,
+  .reminders-page .grid,
+  .finance-page .grid,
+  .land-page .grid {
+    min-width: 0;
+    grid-template-columns: 1fr !important;
+  }
+
+  .collections-page .table-header.grid,
+  .reminders-page .table-header.grid {
+    display: none;
+  }
+
+  .collections-page .table-row.grid,
+  .reminders-page .table-row.grid,
+  .finance-page .table-row.grid,
+  .land-page .table-row.grid {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 6px;
+    padding: 12px 8px;
+  }
+}
+
+@media (max-width: 960px) {
+  .layout-body {
+    grid-template-columns: 1fr !important;
+  }
+
+  .layout-side {
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-header h2,
+  .page-header h3,
+  .toolbar h3 {
+    font-size: 1.15rem;
+  }
+
+  .collections-summary,
+  .reminders-summary,
+  .finance-summary,
+  .land-summary,
+  .brokers-summary,
+  .vendors-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .auth-container .lang-switcher,
+  .auth-container .theme-switcher {
+    position: static;
+    margin: 0;
+  }
+
+  .auth-container {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 20px;
+  }
+
+  .auth-controls {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 420px;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .collections-summary,
+  .reminders-summary,
+  .finance-summary,
+  .land-summary,
+  .brokers-summary,
+  .vendors-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .header-btn,
+  .primary-btn,
+  .ghost,
+  .ghost-btn {
+    width: 100%;
+  }
+}
