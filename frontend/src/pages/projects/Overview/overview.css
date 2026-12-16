@@ -30,7 +30,7 @@
 }
 
 .positive {
-  color: #22c55e;
+  color: var(--sage);
 }
 
 .warning {

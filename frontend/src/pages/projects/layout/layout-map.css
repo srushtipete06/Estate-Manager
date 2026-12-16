@@ -52,7 +52,7 @@
 .grid-config button:hover,
 .status-actions button:hover,
 .panel-actions button:hover {
-  border-color: #22c55e;
+  border-color: var(--sage);
 }
 
 .view-toggle {
@@ -98,7 +98,7 @@
   background: currentColor;
 }
 
-.summary-pill.st-available { color: #22c55e; }
+.summary-pill.st-available { color: var(--sage); }
 .summary-pill.st-hold { color: #f59e0b; }
 .summary-pill.st-booked { color: #38bdf8; }
 .summary-pill.st-sold { color: #ef4444; }
@@ -270,8 +270,8 @@
 }
 
 .site-cell.st-available {
-  background: rgba(34, 197, 94, 0.18);
-  border: 1px solid #22c55e;
+  background: var(--sage-soft);
+  border: 1px solid var(--sage);
   color: #86efac;
 }
 
@@ -332,7 +332,7 @@
   border: 1px solid transparent;
 }
 
-.swatch.st-available { background: #22c55e; }
+.swatch.st-available { background: var(--sage); }
 .swatch.st-hold { background: #f59e0b; }
 .swatch.st-booked { background: #38bdf8; }
 .swatch.st-sold { background: #ef4444; }
@@ -419,7 +419,7 @@
   font-size: 12px;
 }
 
-.flat-chip.st-available { background: rgba(34, 197, 94, 0.2); border-color: #22c55e; }
+.flat-chip.st-available { background: var(--sage-soft); border-color: var(--sage); }
 .flat-chip.st-hold { background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; }
 .flat-chip.st-booked { background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; }
 .flat-chip.st-sold { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; }

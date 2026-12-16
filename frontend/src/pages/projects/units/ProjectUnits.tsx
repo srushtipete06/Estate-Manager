@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 import PlotList from "./PlotList";
+import UnitMatrix from "./UnitMatrix";
 import BuildingList from "./BuildingList";
 import UnitCreateModal from "./UnitCreateModal";
 
@@ -70,6 +71,7 @@ export default function ProjectUnits() {
           </button>
         </div>
       </div>
+      <UnitMatrix units={units} />
       <PlotList units={units} />
       <BuildingList
         buildings={buildings}

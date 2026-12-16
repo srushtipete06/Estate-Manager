@@ -78,7 +78,7 @@
 }
 
 .land-page .primary {
-  background: #16c784;
+  background: var(--accent);
   border: none;
   padding: 8px 14px;
   border-radius: 6px;

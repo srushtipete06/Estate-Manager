@@ -14,7 +14,7 @@
 
 .sub-tabs button.active {
   background: #1f2937;
-  border: 1px solid #22c55e;
+  border: 1px solid var(--sage);
 }
 
 .table-header,
@@ -49,8 +49,8 @@
 }
 
 .labour-tabs button.active {
-  border-color: #22c55e;
-  color: #22c55e;
+  border-color: var(--sage);
+  color: var(--sage);
 }
 
 .labour-tabs button:nth-child(2) {
@@ -118,8 +118,8 @@
 }
 
 .labour-tabs button.active {
-  border: 1px solid #22c55e;
-  color: #22c55e;
+  border: 1px solid var(--sage);
+  color: var(--sage);
 }
 
 .labour-body {
@@ -240,7 +240,7 @@
 
 /* Focus effect */
 .form-control:focus {
-  border-color: #22c55e;
+  border-color: var(--sage);
   box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.4);
 }
 
