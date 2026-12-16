@@ -49,8 +49,8 @@ h3,
 .brand h1,
 .section-title {
   font-family: var(--font-display);
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--text-strong);
 }
 

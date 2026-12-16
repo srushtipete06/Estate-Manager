@@ -86,7 +86,7 @@
   background: #64748b33;
 }
 .camp-status-active {
-  background: #22c55e33;
+  background: var(--sage)33;
   color: #4ade80;
 }
 .camp-status-paused {

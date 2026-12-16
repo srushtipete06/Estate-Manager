@@ -9,9 +9,10 @@ export default function LeadColumn({ status, leads, onLeadClick }: any) {
   });
 
   return (
-    <div ref={setNodeRef} className="lead-column">
+    <div ref={setNodeRef} className={`lead-column col-${String(status).toLowerCase()}`}>
       <div className="column-header">
-        {t(`status.${status}`, { defaultValue: status })} ({leads.length})
+        <span>{t(`status.${status}`, { defaultValue: status })}</span>
+        <span className="col-count">{leads.length}</span>
       </div>
 
       <div className="column-body">

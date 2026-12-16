@@ -1,0 +1,90 @@
+.um { margin-bottom: 20px; }
+.um-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.um-head h3 { margin: 0; font-size: 15px; font-weight: 600; font-family: var(--font-body); }
+.um-counts { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+.um-counts b { color: var(--text-strong); font-weight: 600; }
+.um-count.available b { color: var(--sage); }
+.um-count.booked b, .um-count.sold b { color: var(--accent); }
+.um-count.hold b { color: var(--amber); }
+
+.seg-toggle {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--bg-app-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.seg-toggle button {
+  border: 0;
+  background: transparent;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: 6px;
+}
+.seg-toggle button.on { background: var(--bg-muted); color: var(--text-strong); }
+
+.um-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.um-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+}
+.um-tile {
+  --tone: var(--sage);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 46px;
+  padding: 6px 4px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  background: color-mix(in srgb, var(--tone) 26%, var(--bg-elevated));
+  color: var(--text-strong);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+.um-tile:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--tone) 40%, var(--bg-elevated));
+  border-color: var(--tone);
+}
+.um-tile.sel { box-shadow: 0 0 0 2px var(--bg-elevated), 0 0 0 4px var(--tone); }
+.um-tile.booked, .um-tile.sold { --tone: var(--accent); }
+.um-tile.sold { background: color-mix(in srgb, var(--accent) 42%, var(--bg-elevated)); }
+.um-tile.hold { --tone: var(--amber); }
+.um-tile.cancelled { --tone: var(--text-faint); opacity: 0.7; }
+.um-no { font-size: 12px; font-weight: 700; letter-spacing: -0.01em; }
+.um-sub { font-size: 9.5px; color: var(--text-muted); font-weight: 500; }
+
+.um-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--text-muted); }
+.um-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; background: var(--sage); }
+.um-legend i.booked, .um-legend i.sold { background: var(--accent); }
+.um-legend i.hold { background: var(--amber); }
+
+.um-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-app-soft);
+  border: 1px solid var(--border-strong);
+  animation: menuIn 0.15s ease;
+}
+.um-detail-title { margin: 0; display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text-strong); }
+.um-detail-meta { margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted); }
+.um-detail-actions { display: flex; gap: 8px; }

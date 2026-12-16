@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
-import type { AdminDashboardData, DashboardActivity } from "./dashboard";
+import type { AdminDashboardData, DashboardActivity, TopProject } from "./dashboard";
+import { getStoredUser } from "../auth/roles";
+import Icon from "../components/Icon";
+import IsoBuilding from "./IsoBuilding";
 import { getAdminDashboard } from "../api/dashboard";
 import { useDataChanged } from "../utils/dataEvents";
 import "./dashboard.css";
@@ -98,74 +101,234 @@ export default function DashboardOverview() {
 
   const activities = data.activities ?? [];
   const topProjects = data.topProjects ?? [];
+  const revenue = data.sales?.total ?? 0;
+  const received = data.sales?.received ?? 0;
+  const expenses = data.expenses?.total ?? 0;
+  const profit = data.profit ?? 0;
+  const user = getStoredUser();
+  const lang = i18n.language || "en";
+  const monthLabel = new Date().toLocaleDateString(lang.startsWith("mr") ? "mr-IN" : "en-IN", {
+    month: "short",
+    year: "numeric",
+  });
+
+  // Focus project for the preview: the one with the most money moving through it.
+  const focus = [...topProjects].sort(
+    (a, b) => b.expenses + b.received - (a.expenses + a.received),
+  )[0];
   const maxProfit = Math.max(1, ...topProjects.map((p) => Math.abs(p.profit)));
 
   return (
-    <div className="dashboard-content">
-      {/* STATS */}
-      <div className="stats-grid">
-        <StatCard title={t("dashboard.projects")} value={String(data.stats?.projects ?? 0)} />
-        <StatCard title={t("dashboard.unitsSold")} value={String(data.stats?.unitsSold ?? 0)} />
-        <StatCard title={t("dashboard.revenue")} value={inr(data.sales?.total ?? 0)} />
-        <StatCard title={t("dashboard.expenses")} value={inr(data.expenses?.total ?? 0)} />
-        <StatCard title={t("dashboard.profit")} value={inr(data.profit ?? 0)} />
+    <div className="cmd">
+      <div className="cmd-head">
+        <h1>
+          {t("nav.welcome")}
+          {user?.name ? `, ${user.name}` : ""}
+        </h1>
+        <p className="cmd-sub">
+          {t("dashboard.commandSub", { defaultValue: "Command Center Overview" })} · {monthLabel}
+        </p>
       </div>
 
-      <div className="dashboard-bottom">
-        {/* Recent Activities */}
-        <div className="activity-card">
-          <h2 className="section-title">{t("dashboard.recentActivities")}</h2>
+      {/* STATS */}
+      <div className="cmd-stats">
+        <RingStat
+          title={t("dashboard.projects")}
+          value={String(data.stats?.projects ?? 0)}
+          note={t("dashboard.activeDevelopments", { defaultValue: "Active developments" })}
+          ratio={null}
+          centre={String(data.stats?.projects ?? 0)}
+        />
+        <RingStat
+          title={t("dashboard.unitsSold")}
+          value={String(data.stats?.unitsSold ?? 0)}
+          ratio={null}
+          centre={String(data.stats?.unitsSold ?? 0)}
+        />
+        <RingStat
+          title={t("dashboard.revenue")}
+          value={inr(revenue)}
+          note={
+            revenue > 0
+              ? `${Math.round((received / revenue) * 100)}% ${t("common.collected", { defaultValue: "collected" })}`
+              : undefined
+          }
+          ratio={revenue > 0 ? received / revenue : null}
+        />
+        <RingStat
+          title={t("dashboard.expenses")}
+          value={inr(expenses)}
+          note={focus ? focus.name : undefined}
+          ratio={revenue > 0 ? expenses / revenue : null}
+          highlight={expenses > 0}
+        />
+        <RingStat
+          title={t("dashboard.profit")}
+          value={inr(profit)}
+          tone={profit < 0 ? "bad" : profit > 0 ? "good" : undefined}
+          note={
+            profit < 0
+              ? `⚠ ${t("dashboard.deficit", { defaultValue: "Deficit" })}`
+              : undefined
+          }
+          ratio={revenue > 0 ? Math.min(1, Math.abs(profit) / revenue) : null}
+        />
+      </div>
+
+      <div className="cmd-grid">
+        {/* Activity timeline */}
+        <section className="panel">
+          <header className="panel-head">
+            <Icon name="pulse" size={16} />
+            <h2>{t("dashboard.recentActivities")}</h2>
+          </header>
           {activities.length === 0 ? (
-            <p className="muted">{t("dashboard.noActivity")}</p>
+            <p className="muted panel-empty">{t("dashboard.noActivity")}</p>
           ) : (
-            <ul className="activity-list scrollable">
-              {activities.map((activity) => (
-                <li key={activity.id} className="activity-item">
-                  <span className={`activity-dot ${activity.type}`} />
-                  <div>
-                    <p className="activity-text">{activityText(activity, t)}</p>
-                    <span className="activity-time">
-                      {timeAgo(activity.at, i18n.language || "en")}
-                    </span>
+            <ol className="timeline">
+              {activities.map((a) => (
+                <li key={a.id} className={`tl-item ${a.type}`}>
+                  <span className="tl-dot" />
+                  <div className="tl-card">
+                    <div className="tl-row">
+                      <p className="tl-text">{activityText(a, t)}</p>
+                      <span className={`chip ${chipTone(a.type)}`}>
+                        {a.type === "user" && a.role
+                          ? t(`roles.${a.role}`, { defaultValue: a.role })
+                          : t(`dashboard.type.${a.type}`, { defaultValue: TYPE_LABEL[a.type] })}
+                      </span>
+                    </div>
+                    <span className="tl-time">{timeAgo(a.at, lang)}</span>
                   </div>
                 </li>
               ))}
-            </ul>
+            </ol>
           )}
-        </div>
+        </section>
 
-        {/* Profit Chart */}
-        <div className="chart-card">
-          <h2 className="section-title">{t("dashboard.topProfitable")}</h2>
-          {topProjects.length === 0 ? (
-            <p className="muted">{t("dashboard.noProjects")}</p>
-          ) : (
-            <div className="bar-chart">
-              {topProjects.map((item) => (
-                <div key={item.id} className="bar-row">
-                  <span className="bar-label">{item.name}</span>
-                  <div className="bar">
-                    <div
-                      className={`bar-fill ${item.profit < 0 ? "negative" : ""}`}
-                      style={{ width: `${(Math.abs(item.profit) / maxProfit) * 100}%` }}
-                    />
-                  </div>
-                  <span className="bar-value">{inr(item.profit)}</span>
+        {/* Architectural preview */}
+        <section className="panel preview">
+          <header className="panel-head">
+            <Icon name="home" size={16} />
+            <h2>
+              {focus
+                ? `${t("common.project", { defaultValue: "Project" })}: ${focus.name}`
+                : t("dashboard.noProjects")}
+              <span className="panel-head-faint"> — {t("dashboard.preview", { defaultValue: "Architectural Preview" })}</span>
+            </h2>
+          </header>
+          <div className="preview-art">
+            <IsoBuilding />
+          </div>
+          {focus && <CostBreakdown p={focus} />}
+        </section>
+      </div>
+
+      {topProjects.length > 1 && (
+        <section className="panel">
+          <header className="panel-head">
+            <Icon name="chart" size={16} />
+            <h2>{t("dashboard.topProfitable")}</h2>
+          </header>
+          <div className="bar-chart">
+            {topProjects.map((item) => (
+              <div key={item.id} className="bar-row">
+                <span className="bar-label">{item.name}</span>
+                <div className="bar">
+                  <div
+                    className={`bar-fill ${item.profit < 0 ? "negative" : ""}`}
+                    style={{ width: `${(Math.abs(item.profit) / maxProfit) * 100}%` }}
+                  />
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
+                <span className="bar-value">{inr(item.profit)}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+const TYPE_LABEL: Record<string, string> = {
+  project: "Project",
+  booking: "Booking",
+  payment: "Payment",
+  expense: "Expense",
+  user: "Team",
+};
+
+function chipTone(type: string) {
+  if (type === "expense") return "coral";
+  if (type === "payment" || type === "booking") return "sage";
+  if (type === "user") return "slate";
+  return "amber";
+}
+
+function CostBreakdown({ p }: { p: TopProject }) {
+  const { t } = useTranslation();
+  const total = Math.max(1, p.expenses + p.received);
+  const expPct = (p.expenses / total) * 100;
+  const recPct = (p.received / total) * 100;
+  return (
+    <div className="cost">
+      <p className="cost-title">{t("dashboard.costBreakdown", { defaultValue: "Cost Breakdown" })}</p>
+      <div className="cost-bar">
+        <span className="seg coral" style={{ width: `${expPct}%` }} />
+        <span className="seg sage" style={{ width: `${recPct}%` }} />
+      </div>
+      <div className="cost-legend">
+        <span><i className="coral" /> {t("dashboard.expenses")}: {inr(p.expenses)}</span>
+        <span><i className="sage" /> {t("dashboard.received", { defaultValue: "Received" })}: {inr(p.received)}</span>
+        <span><i className="faint" /> {t("dashboard.profit")}: {inr(p.profit)}</span>
       </div>
     </div>
   );
 }
 
-function StatCard({ title, value }: { title: string; value: string }) {
+function RingStat({
+  title,
+  value,
+  note,
+  ratio,
+  centre,
+  highlight,
+  tone,
+}: {
+  title: string;
+  value: string;
+  note?: string;
+  ratio: number | null;
+  centre?: string;
+  highlight?: boolean;
+  tone?: "good" | "bad";
+}) {
+  const r = 19;
+  const c = 2 * Math.PI * r;
+  const pct = ratio == null ? 0 : Math.max(0, Math.min(1, ratio));
   return (
-    <div className="stat-card">
-      <p className="stat-title">{title}</p>
-      <h2 className="stat-value">{value}</h2>
+    <div className={`ring-stat ${highlight ? "hl" : ""} ${tone ?? ""}`}>
+      <div className="ring-text">
+        <p className="ring-title">{title}</p>
+        <p className="ring-value">{value}</p>
+        {note && <p className="ring-note">{note}</p>}
+      </div>
+      <svg className="ring" viewBox="0 0 48 48" aria-hidden>
+        <circle cx="24" cy="24" r={r} className="ring-track" />
+        {ratio != null && (
+          <circle
+            cx="24"
+            cy="24"
+            r={r}
+            className="ring-fill"
+            strokeDasharray={`${c * pct} ${c}`}
+            transform="rotate(-90 24 24)"
+          />
+        )}
+        <text x="24" y="27" textAnchor="middle" className="ring-label">
+          {ratio == null ? (centre && centre !== "0" ? centre : "–") : `${Math.round(pct * 100)}%`}
+        </text>
+      </svg>
     </div>
   );
 }

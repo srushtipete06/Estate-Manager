@@ -41,7 +41,7 @@
 }
 
 .unit-card:hover {
-  border-color: #22c55e;
+  border-color: var(--sage);
   transform: translateY(-2px);
 }
 
@@ -60,8 +60,8 @@
 }
 
 .status.available {
-  background: rgba(34, 197, 94, 0.15);
-  color: #22c55e;
+  background: var(--sage-soft);
+  color: var(--sage);
 }
 
 .status.sold {
@@ -97,8 +97,8 @@
 }
 
 .flat.available {
-  background: rgba(34, 197, 94, 0.12);
-  color: #22c55e;
+  background: var(--sage-soft);
+  color: var(--sage);
 }
 
 .flat.sold {
@@ -125,7 +125,7 @@
 }
 
 .status.available {
-  color: #22c55e;
+  color: var(--sage);
 }
 
 .status.booked {
@@ -268,7 +268,7 @@
   width: 18px;
   height: 18px;
   cursor: pointer;
-  accent-color: #22c55e;
+  accent-color: var(--sage);
 }
 
 .toggle-text {
@@ -288,13 +288,13 @@
   margin: 16px 0;
   padding: 16px;
   background: rgba(15, 23, 42, 0.7);
-  border: 1px solid #10b981;
+  border: 1px solid var(--sage);
   border-radius: 8px;
 }
 
 .bulk-flat-section h5 {
   margin: 0 0 16px 0;
-  color: #10b981;
+  color: var(--sage);
   font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
@@ -306,19 +306,19 @@
   margin-top: 12px;
   padding: 12px;
   background: rgba(16, 185, 129, 0.08);
-  border-left: 3px solid #10b981;
+  border-left: 3px solid var(--sage);
   border-radius: 4px;
 }
 
 .summary-text {
   margin: 0;
   font-size: 13px;
-  color: #10b981;
+  color: var(--sage);
   font-weight: 500;
 }
 
 .summary-text strong {
-  color: #22c55e;
+  color: var(--sage);
   font-weight: 600;
 }
 
@@ -385,7 +385,7 @@
 .icon-btn {
   background: none;
   border: none;
-  color: #10b981;
+  color: var(--sage);
   font-size: 16px;
   cursor: pointer;
   padding: 4px 8px;
@@ -484,7 +484,7 @@
 
 .form-control:focus {
   outline: none;
-  border-color: #10b981;
+  border-color: var(--sage);
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 }
 
@@ -505,7 +505,7 @@
 }
 
 .primary-btn {
-  background: #10b981;
+  background: var(--accent);
   color: var(--bg-app);
 }
 
@@ -526,8 +526,8 @@
 }
 
 .secondary-btn:hover {
-  border-color: #10b981;
-  color: #10b981;
+  border-color: var(--sage);
+  color: var(--sage);
 }
 
 .small-btn {
@@ -581,3 +581,8 @@
     grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)) !important;
   }
 }
+
+/* Obsidian: compact header actions */
+.units-actions .secondary-btn, .units-actions .primary-btn { white-space: nowrap; padding: 8px 14px; font-size: 13px; height: 36px; display: inline-flex; align-items: center; }
+.units-header h3 { font-size: 1.15rem; margin: 0; }
+.units-actions .primary-btn { margin: 0 !important; height: 36px !important; padding: 8px 14px !important; font-size: 13px !important; }

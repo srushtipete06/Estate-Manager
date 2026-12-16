@@ -4,8 +4,8 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --font-display: "Fraunces", "Source Serif 4", Georgia, serif;
-  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
 
   --bg-app: #efece5;
   --bg-app-soft: #e5e1d8;
@@ -24,10 +24,15 @@
   --text-faint: #78716c;
   --text-sidebar: #44403c;
 
-  --accent: #1f5c45;
-  --accent-text: #f7f4ee;
-  --accent-soft: rgba(31, 92, 69, 0.12);
-  --accent-hover: #174836;
+  --accent: #d4613f;
+  --accent-text: #ffffff;
+  --accent-soft: rgba(212, 97, 63, 0.12);
+  --accent-hover: #bf5232;
+
+  --sage: #3f7d5f;
+  --sage-soft: rgba(63, 125, 95, 0.12);
+  --amber: #b07a1c;
+  --amber-soft: rgba(176, 122, 28, 0.12);
 
   --danger: #b91c1c;
   --danger-soft: #fee2e2;
@@ -50,45 +55,51 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --font-display: "Fraunces", "Source Serif 4", Georgia, serif;
-  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  /* Obsidian edition — charcoal surfaces, coral accent, sage for good news */
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
 
-  --bg-app: #161411;
-  --bg-app-soft: #1c1916;
-  --bg-sidebar: #1a1714;
-  --bg-elevated: #221f1b;
-  --bg-muted: #2c2823;
-  --bg-input: #1a1714;
-  --bg-hover: #322e28;
+  --bg-app: #16171a;
+  --bg-app-soft: #1b1c20;
+  --bg-sidebar: #1b1c20;
+  --bg-elevated: #1f2024;
+  --bg-muted: #26272c;
+  --bg-input: #18191c;
+  --bg-hover: #2b2c31;
 
-  --border: #3a3530;
-  --border-strong: #524b43;
+  --border: #2f3036;
+  --border-strong: #3c3d44;
 
-  --text: #ebe6dc;
-  --text-strong: #f7f4ee;
-  --text-muted: #a8a29e;
-  --text-faint: #78716c;
-  --text-sidebar: #d6d3d1;
+  --text: #e4e4e7;
+  --text-strong: #fafafa;
+  --text-muted: #a1a1aa;
+  --text-faint: #71717a;
+  --text-sidebar: #d4d4d8;
 
-  --accent: #4a9b74;
-  --accent-text: #0c0a09;
-  --accent-soft: rgba(74, 155, 116, 0.16);
-  --accent-hover: #5cb086;
+  --accent: #e8775a;
+  --accent-text: #16171a;
+  --accent-soft: rgba(232, 119, 90, 0.14);
+  --accent-hover: #f08a6e;
 
-  --danger: #f87171;
-  --danger-soft: #3b1e1e;
-  --warning: #fbbf24;
-  --warning-soft: #3b2f1e;
-  --info: #93c5fd;
-  --info-soft: #1e3a5f;
-  --success: #4a9b74;
-  --success-soft: #0b2a22;
+  --sage: #7fb69a;
+  --sage-soft: rgba(127, 182, 154, 0.14);
+  --amber: #e0b25c;
+  --amber-soft: rgba(224, 178, 92, 0.14);
 
-  --radius: 6px;
-  --radius-lg: 10px;
-  --shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.35);
-  --auth-gradient: linear-gradient(155deg, #1a1714 0%, #221f1b 50%, #1a2420 100%);
-  --sidebar-gradient: linear-gradient(180deg, #1a1714, #161411);
-  --overlay: rgba(12, 10, 9, 0.72);
-  --paper-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  --danger: #ef7b6b;
+  --danger-soft: rgba(239, 123, 107, 0.14);
+  --warning: #e0b25c;
+  --warning-soft: rgba(224, 178, 92, 0.14);
+  --info: #8fb3d9;
+  --info-soft: rgba(143, 179, 217, 0.14);
+  --success: #7fb69a;
+  --success-soft: rgba(127, 182, 154, 0.14);
+
+  --radius: 7px;
+  --radius-lg: 12px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.02) inset, 0 10px 30px rgba(0, 0, 0, 0.28);
+  --auth-gradient: radial-gradient(1200px 600px at 80% -10%, rgba(232, 119, 90, 0.12), transparent 60%), #16171a;
+  --sidebar-gradient: linear-gradient(180deg, #1b1c20, #16171a);
+  --overlay: rgba(10, 10, 12, 0.72);
+  --paper-grain: none;
 }

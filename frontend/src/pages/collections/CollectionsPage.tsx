@@ -11,6 +11,7 @@ import {
 } from "../../api/installments";
 import { getProjects } from "../../api/project";
 import BookingPaymentModal from "../bookings/BookingPaymentModal";
+import Icon from "../../components/Icon";
 import "./collections.css";
 
 function waLink(phone?: string | null, text?: string) {
@@ -79,45 +80,43 @@ export default function CollectionsPage() {
 
   return (
     <div className="collections-page">
-      <div className="collections-summary">
-        <div className="summary-card overdue">
-          <h4>{t("common.overdue")}</h4>
+      <div className="collector-hero">
+        <div className="hero-tile overdue">
+          <div className="hero-top">
+            <span>{t("collections.overdueReceivables", { defaultValue: "Overdue receivables" })}</span>
+            <Icon name="warn" size={15} />
+          </div>
           <p>{fmt(summary?.overdue || 0)}</p>
           <small>
             {summary?.counts?.overdue || 0} {t("reminders.installments")}
           </small>
         </div>
-        <div className="summary-card due">
-          <h4>{t("collections.dueToday")}</h4>
+        <div className="hero-tile due">
+          <div className="hero-top">
+            <span>{t("collections.dueToday")}</span>
+          </div>
           <p>{fmt(summary?.due || 0)}</p>
           <small>
             {summary?.counts?.due || 0} {t("reminders.installments")}
           </small>
         </div>
-        <div className="summary-card partial">
-          <h4>{t("common.partial")}</h4>
-          <p>{fmt(summary?.partial || 0)}</p>
-          <small>
-            {summary?.counts?.partial || 0} {t("reminders.installments")}
-          </small>
-        </div>
-        <div className="summary-card">
-          <h4>{t("common.upcoming")}</h4>
-          <p>{fmt(summary?.upcoming || 0)}</p>
-          <small>
-            {summary?.counts?.upcoming || 0} {t("reminders.installments")}
-          </small>
-        </div>
-        <div className="summary-card collected">
-          <h4>{t("common.collected")}</h4>
-          <p>{fmt(summary?.collected || 0)}</p>
-          <small>
-            {summary?.counts?.paid || 0} {t("common.paid")}
-          </small>
+        <div className="hero-mini">
+          <div>
+            <span>{t("common.partial")}</span>
+            <b>{fmt(summary?.partial || 0)}</b>
+          </div>
+          <div>
+            <span>{t("common.upcoming")}</span>
+            <b>{fmt(summary?.upcoming || 0)}</b>
+          </div>
+          <div className="good">
+            <span>{t("common.collected")}</span>
+            <b>{fmt(summary?.collected || 0)}</b>
+          </div>
         </div>
       </div>
 
-      <div className="page-card">
+      <div className="page-card collector">
         <div className="toolbar">
           <div>
             <h3>{t("collections.title")}</h3>
@@ -173,89 +172,84 @@ export default function CollectionsPage() {
         {isLoading ? (
           <p>{t("common.loading")}</p>
         ) : (
-          <div className="table">
-            <div className="table-header grid">
-              <span>{t("common.due")}</span>
-              <span>{t("collections.customerUnit")}</span>
-              <span>{t("common.project")}</span>
-              <span>{t("collections.milestone")}</span>
-              <span>{t("common.balance")}</span>
-              <span>{t("common.status")}</span>
-              <span>{t("common.actions")}</span>
-            </div>
+          <ul className="collector-list">
             {rows.map((r: InstallmentRow) => {
               const msg = `Dear ${r.customerName || "Customer"}, installment "${r.milestone}" for unit #${r.unitNumber} of ₹${(r.balance || 0).toLocaleString("en-IN")} is ${r.status === "OVERDUE" ? "overdue" : "due"}. Kindly arrange payment.`;
               const wa = waLink(r.customerPhone, msg);
+              const open = r.status !== "PAID";
               return (
-                <div key={r.id} className="table-row grid">
-                  <span>
-                    {new Date(r.dueDate).toLocaleDateString("en-IN")}
-                    {r.daysOverdue > 0 && (
-                      <small className="days">+{r.daysOverdue}d</small>
-                    )}
-                  </span>
-                  <span>
+                <li key={r.id} className={`collector-row ${r.status.toLowerCase()}`}>
+                  <div className="cr-who">
                     <strong>{r.customerName || "—"}</strong>
-                    <br />
                     <small>
                       #{r.unitNumber}
-                      {r.customerPhone ? ` · ${r.customerPhone}` : ""}
+                      {r.projectName ? `, ${r.projectName}` : ""} ·{" "}
+                      <span className={r.daysOverdue > 0 ? "late" : ""}>
+                        {t("common.due")}{" "}
+                        {new Date(r.dueDate).toLocaleDateString("en-IN", {
+                          day: "numeric",
+                          month: "short",
+                        })}
+                        {r.daysOverdue > 0 &&
+                          ` (${t("common.overdue")} ${r.daysOverdue}d)`}
+                      </span>
                     </small>
-                  </span>
-                  <span>{r.projectName || "—"}</span>
-                  <span>{r.milestone}</span>
-                  <span>
+                  </div>
+                  <div className="cr-amt">
                     <strong>{fmt(r.balance)}</strong>
-                    <br />
-                    <small>
-                      {t("common.of")} {fmt(r.amount)} · {t("common.paid")}{" "}
-                      {fmt(r.paidAmount)}
-                    </small>
-                  </span>
-                  <span>
+                    <span className={`inst-badge ${r.status.toLowerCase()}`}>{r.milestone}</span>
+                  </div>
+                  <div className="cr-status">
                     <span className={`inst-badge ${r.status.toLowerCase()}`}>
                       {t(`status.${r.status}`, { defaultValue: r.status })}
                     </span>
-                  </span>
-                  <span className="actions">
-                    {r.status !== "PAID" && (
-                      <button
-                        className="primary"
-                        onClick={() => setCollectBookingId(r.bookingId)}
-                      >
-                        {t("common.collect")}
-                      </button>
-                    )}
-                    {wa && r.status !== "PAID" && (
-                      <a
-                        className="wa"
-                        href={wa}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {t("common.whatsapp")}
-                      </a>
-                    )}
+                    <small>
+                      {t("common.paid")} {fmt(r.paidAmount)} {t("common.of")} {fmt(r.amount)}
+                    </small>
+                  </div>
+                  <div className="cr-actions">
                     <button
-                      className="ghost"
+                      className="demand-btn"
                       onClick={() =>
                         downloadDemandLetter(r.id).catch(() =>
                           alert(t("collections.demandFailed")),
                         )
                       }
                     >
-                      {t("bookings.demandPdf")}
+                      {t("collections.sendDemand", { defaultValue: "Demand Letter" })}
                     </button>
-                  </span>
-                </div>
+                    {open && (
+                      <button
+                        className="ghost"
+                        onClick={() => setCollectBookingId(r.bookingId)}
+                      >
+                        {t("common.collect")}
+                      </button>
+                    )}
+                    {wa && open && (
+                      <a
+                        className="icon-act"
+                        href={wa}
+                        target="_blank"
+                        rel="noreferrer"
+                        title={t("common.whatsapp")}
+                      >
+                        <Icon name="chat" size={15} />
+                      </a>
+                    )}
+                    {r.customerPhone && (
+                      <a className="icon-act" href={`tel:${r.customerPhone}`} title={r.customerPhone}>
+                        <Icon name="phone" size={15} />
+                      </a>
+                    )}
+                  </div>
+                </li>
               );
             })}
             {!rows.length && (
-              <div className="table-row">
-                <span>{t("collections.empty")}</span>
-              </div>
+              <li className="collector-empty">{t("collections.empty")}</li>
             )}
-          </div>
+          </ul>
         )}
       </div>
 
