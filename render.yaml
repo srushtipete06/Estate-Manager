@@ -23,7 +23,9 @@ services:
       # External Postgres (Neon free plan: never expires). Paste the direct,
       # non-pooled connection string in the Render dashboard.
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: estate-manager-db
+          property: connectionString
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGIN
@@ -53,4 +55,9 @@ services:
       - key: VITE_API_URL
         value: https://raut-estate-api-z8bp.onrender.com
 
-# No Render database: free Render Postgres expires after 30 days.
+databases:
+  # Render free Postgres: deleted after 30 days. Fine for testing; move to Neon for real use.
+  - name: estate-manager-db
+    plan: free
+    databaseName: estate_manager
+    user: estate_manager
