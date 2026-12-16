@@ -27,9 +27,9 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGIN
-        value: https://estate-manager-web.onrender.com
+        value: https://estate-manager-web-0kyf.onrender.com
       - key: PUBLIC_APP_URL
-        value: https://estate-manager-web.onrender.com
+        value: https://estate-manager-web-0kyf.onrender.com
       - key: OPENAI_API_KEY
         sync: false
       - key: OPENAI_MODEL
@@ -51,6 +51,6 @@ services:
       - key: NODE_VERSION
         value: "20"
       - key: VITE_API_URL
-        value: https://raut-estate-api.onrender.com
+        value: https://raut-estate-api-z8bp.onrender.com
 
 # No Render database: free Render Postgres expires after 30 days.
