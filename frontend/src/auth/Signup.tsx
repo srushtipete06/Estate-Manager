@@ -34,7 +34,17 @@ export default function Signup() {
       });
 
       if (!res.ok) {
-        alert(t("auth.signupFailed"));
+        // Show the server's reason (e.g. "Email already registered").
+        let reason = "";
+        try {
+          const body = await res.json();
+          reason = Array.isArray(body?.message)
+            ? body.message.join(", ")
+            : body?.message || "";
+        } catch {
+          /* response had no JSON body */
+        }
+        alert(`${t("auth.signupFailed")}${reason ? `\n\n${reason}` : ` (${res.status})`}`);
         return;
       }
 
@@ -44,6 +54,12 @@ export default function Signup() {
       localStorage.setItem("user", JSON.stringify(data.user));
 
       window.location.href = "/dashboard";
+    } catch (err) {
+      // Network error, CORS block, or the free API still waking up.
+      console.error("Signup request failed", API_BASE, err);
+      alert(
+        `${t("auth.signupFailed")}\n\nCould not reach the server (${API_BASE}). It may be waking up — wait a minute and try again.`,
+      );
     } finally {
       setLoading(false);
     }
