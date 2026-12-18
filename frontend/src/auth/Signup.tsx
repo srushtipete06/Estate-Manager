@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { API_BASE } from "../api/baseUrl";
+import api from "../api/axios";
 import "./auth.css";
 import LanguageSwitcher from "../components/LanguageSwitcher";
 import ThemeSwitcher from "../components/ThemeSwitcher";
@@ -9,6 +9,8 @@ import ThemeSwitcher from "../components/ThemeSwitcher";
 export default function Signup() {
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const [error, setError] = useState("");
 
   const [form, setForm] = useState({
     companyName: "",
@@ -18,48 +20,46 @@ export default function Signup() {
     password: "",
   });
 
+  // Start waking the free-tier API while the user is still typing.
+  useEffect(() => {
+    api.get("/health").catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!loading) {
+      setSlow(false);
+      return;
+    }
+    const timer = setTimeout(() => setSlow(true), 8000);
+    return () => clearTimeout(timer);
+  }, [loading]);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_BASE}/auth/signup`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      if (!res.ok) {
-        // Show the server's reason (e.g. "Email already registered").
-        let reason = "";
-        try {
-          const body = await res.json();
-          reason = Array.isArray(body?.message)
-            ? body.message.join(", ")
-            : body?.message || "";
-        } catch {
-          /* response had no JSON body */
-        }
-        alert(`${t("auth.signupFailed")}${reason ? `\n\n${reason}` : ` (${res.status})`}`);
-        return;
-      }
-
-      const data = await res.json();
+      const res = await api.post("/auth/signup", form, { timeout: 90000 });
+      const data = res.data;
 
       localStorage.setItem("token", data.access_token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
       window.location.href = "/dashboard";
-    } catch (err) {
-      // Network error, CORS block, or the free API still waking up.
-      console.error("Signup request failed", API_BASE, err);
-      alert(
-        `${t("auth.signupFailed")}\n\nCould not reach the server (${API_BASE}). It may be waking up — wait a minute and try again.`,
-      );
+    } catch (err: any) {
+      if (!err.response || err.response.status >= 500) {
+        setError(t("auth.serverUnavailable"));
+      } else {
+        const msg = err.response.data?.message;
+        setError(
+          (Array.isArray(msg) ? msg.join(", ") : msg) || t("auth.signupFailed"),
+        );
+      }
     } finally {
       setLoading(false);
     }
@@ -82,6 +82,7 @@ export default function Signup() {
         <div className="auth-card">
           <h2>{t("auth.signup")}</h2>
           <p className="muted">{t("auth.signupHint")}</p>
+          {error && <p className="error-text">{error}</p>}
 
           <form onSubmit={handleSignup}>
             <div className="field">
@@ -140,6 +141,7 @@ export default function Signup() {
             <button className="primary-btn" disabled={loading} type="submit">
               {loading ? t("common.saving") : t("auth.signup")}
             </button>
+            {slow && <p className="muted auth-wait-hint">{t("auth.serverWaking")}</p>}
           </form>
 
           <p className="footer-text">
