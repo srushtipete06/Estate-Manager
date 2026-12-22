@@ -97,6 +97,13 @@ model User {
   companyId String
   createdAt DateTime @default(now())
 
+  // Email verification + password reset (tokens stored as SHA-256 hashes)
+  emailVerified        Boolean   @default(false)
+  verifyTokenHash      String?   @unique
+  verifyTokenExpires   DateTime?
+  resetTokenHash       String?   @unique
+  resetTokenExpires    DateTime?
+
   company  Company   @relation(fields: [companyId], references: [id])
   leads    Lead[]    @relation("UserLeads")
   bookings Booking[] @relation("UserBookings") // ✅ correct

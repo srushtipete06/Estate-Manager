@@ -15,6 +15,8 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [slow, setSlow] = useState(false);
   const [error, setError] = useState("");
+  const [unverified, setUnverified] = useState(false);
+  const [resent, setResent] = useState(false);
 
   // Start waking the free-tier API while the user is still typing.
   useEffect(() => {
@@ -33,6 +35,8 @@ export default function Login() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setUnverified(false);
+    setResent(false);
     setLoading(true);
 
     try {
@@ -52,11 +56,17 @@ export default function Login() {
       if (!err.response || err.response.status >= 500) {
         setError(t("auth.serverUnavailable"));
       } else {
+        setUnverified(err.response.data?.code === "EMAIL_NOT_VERIFIED");
         setError(err.response.data?.message || t("auth.loginFailed"));
       }
     } finally {
       setLoading(false);
     }
+  };
+
+  const resend = async () => {
+    await api.post("/auth/resend-verification", { email }).catch(() => {});
+    setResent(true);
   };
 
   return (
@@ -77,6 +87,14 @@ export default function Login() {
           <h2>{t("auth.login")}</h2>
           <p className="muted">{t("auth.loginHint")}</p>
           {error && <p className="error-text">{error}</p>}
+          {unverified && (
+            <p className="muted">
+              <button type="button" className="link-btn" onClick={resend}>
+                {t("auth.resendLink")}
+              </button>
+              {resent && <> · {t("auth.linkResent")}</>}
+            </p>
+          )}
 
           <form onSubmit={handleLogin}>
             <div className="field">
@@ -111,6 +129,9 @@ export default function Login() {
             {slow && <p className="muted auth-wait-hint">{t("auth.serverWaking")}</p>}
           </form>
 
+          <p className="footer-text">
+            <Link to="/forgot-password">{t("auth.forgotLink")}</Link>
+          </p>
           <p className="footer-text">
             {t("auth.noAccount")}{" "}
             <Link to="/signup">{t("auth.signup")}</Link>

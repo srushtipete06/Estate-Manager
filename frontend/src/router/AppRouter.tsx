@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "../auth/Login";
 import Signup from "../auth/Signup";
+import { ForgotPassword, ResetPassword, VerifyEmail } from "../auth/AccountRecovery";
 import AdminDashboard from "../dashboard/AdminDashboard";
 import ProtectedRoute from "./ProtectedRoute";
 import ProjectInventory from "../pages/inventory/ProjectInventory";
@@ -50,6 +51,9 @@ export default function AppRouter() {
         element={hasValidSession() ? <Navigate to="/dashboard" replace /> : <Login />}
       />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/verify-email" element={<VerifyEmail />} />
       <Route path="/c/:code" element={<CampaignLandingPage />} />
 
       <Route

@@ -11,6 +11,8 @@ export default function Signup() {
   const [loading, setLoading] = useState(false);
   const [slow, setSlow] = useState(false);
   const [error, setError] = useState("");
+  const [sentTo, setSentTo] = useState("");
+  const [resent, setResent] = useState(false);
 
   const [form, setForm] = useState({
     companyName: "",
@@ -47,6 +49,11 @@ export default function Signup() {
       const res = await api.post("/auth/signup", form, { timeout: 90000 });
       const data = res.data;
 
+      if (data.needsVerification) {
+        setSentTo(data.email);
+        return;
+      }
+
       localStorage.setItem("token", data.access_token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
@@ -64,6 +71,42 @@ export default function Signup() {
       setLoading(false);
     }
   };
+
+  const resend = async () => {
+    setResent(false);
+    await api.post("/auth/resend-verification", { email: sentTo }).catch(() => {});
+    setResent(true);
+  };
+
+  if (sentTo) {
+    return (
+      <div className="auth-container">
+        <div className="auth-controls">
+          <ThemeSwitcher compact />
+          <LanguageSwitcher compact />
+        </div>
+        <section className="auth-hero" aria-label={t("nav.brand")}>
+          <span className="logo-mark" aria-hidden />
+          <h1>{t("nav.brand")}</h1>
+          <p className="subtitle">{t("auth.subtitle")}</p>
+        </section>
+        <section className="auth-panel">
+          <div className="auth-card">
+            <h2>{t("auth.checkInboxTitle")}</h2>
+            <p className="success-text">{t("auth.checkInbox", { email: sentTo })}</p>
+            <p className="muted">{t("auth.checkSpam")}</p>
+            <button type="button" className="link-btn" onClick={resend}>
+              {t("auth.resendLink")}
+            </button>
+            {resent && <p className="muted">{t("auth.linkResent")}</p>}
+            <p className="footer-text">
+              <Link to="/login">{t("auth.backToLogin")}</Link>
+            </p>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="auth-container">
