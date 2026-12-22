@@ -28,8 +28,9 @@ services:
           property: connectionString
       - key: JWT_SECRET
         generateValue: true
+      # https://localhost = the Android app (Capacitor WebView)
       - key: CORS_ORIGIN
-        value: https://estate-manager-web-0kyf.onrender.com
+        value: https://estate-manager-web-0kyf.onrender.com,https://localhost
       - key: PUBLIC_APP_URL
         value: https://estate-manager-web-0kyf.onrender.com
       - key: OPENAI_API_KEY

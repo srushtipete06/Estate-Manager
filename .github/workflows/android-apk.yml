@@ -1,0 +1,62 @@
+name: Android APK
+
+# Builds the Estate Manager Android app and attaches the APK to a GitHub Release.
+# Run it from Actions → "Android APK" → Run workflow, or push a tag like apk-v1.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["apk-*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      VITE_API_URL: https://raut-estate-api-z8bp.onrender.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Build web app
+        run: |
+          npm ci --include=dev
+          npx vite build
+
+      - name: Copy web app into Android project
+        run: npx cap sync android
+
+      - name: Build APK
+        working-directory: frontend/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/EstateManager.apk"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: .
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_REF_TYPE}" != "tag" ]; then TAG="apk-$(date -u +%Y%m%d-%H%M)"; fi
+          gh release create "$TAG" EstateManager.apk \
+            --title "Estate Manager Android ($TAG)" \
+            --notes "Android app build. Download EstateManager.apk on your phone and install it (allow installs from this source when asked)." \
+            --target "${GITHUB_SHA}"
